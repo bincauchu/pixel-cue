@@ -274,9 +274,12 @@ const dt=i=>new Date(Date.UTC(Y,M-1,i)),wd=i=>dt(i).getUTCDay();
 const nm=i=>{const s=dt(i);return `${s.getUTCDate()}/${s.getUTCMonth()+1}`};
 /* i: 1 trở đi là tháng đang xem, 0 trở xuống là tháng trước */
 const rec=(k,i)=>{const s=dt(i).toISOString();return D[k][s.slice(0,7)]?.[+s.slice(8,10)]||null};
+/* 0 là hôm nay, 1 là hôm qua */
+const cach=i=>Math.round((Date.parse(homNay())-dt(i))/864e5);
 const dangGhi=i=>dt(i).toISOString().slice(0,10)>=homNay();
 const coThang=(k,ym)=>Object.keys(D[k][ym]||{}).length>0;
-const cuoi=ym=>Math.max(0,...K.flatMap(k=>Object.keys(D[k][ym]||{}).map(Number)));
+/* tháng này luôn kéo tới hôm nay, kể cả khi hôm nay chưa ghi số */
+const cuoi=ym=>Math.max(ym===homNay().slice(0,7)?+homNay().slice(8):0,...K.flatMap(k=>Object.keys(D[k][ym]||{}).map(Number)));
 /* chỉ những tháng mà nơi đang xem có số */
 function tinhThang(){const l=K.filter(inScope);MS=[...new Set(l.flatMap(k=>Object.keys(D[k])))].filter(m=>l.some(k=>coThang(k,m))).sort()}
 function doiThang(ym,d){
@@ -284,9 +287,9 @@ function doiThang(ym,d){
   N=cuoi(ym);day=Math.min(N,Math.max(1,d||N));A=N>1&&dangGhi(N)?N-1:N;B=Math.max(1,A-7);
 }
 
-/* mở app ở ngày gần nhất đã đủ ca, không phải hôm nay đang ghi dở */
+/* mở app ở hôm nay */
 let MD='';
-function moNgay(){doiThang(MS[MS.length-1]);if(dangGhi(day)){if(day>1)day--;else if(MS.length>1)doiThang(MS[MS.length-2])}MD=YM+'.'+day}
+function moNgay(){doiThang(MS[MS.length-1]);MD=YM+'.'+day}
 
 /* ---------- tính toán ---------- */
 const vnd=n=>nf.format(Math.round(n))+' đ',tr=n=>n1.format(n/1e6);
@@ -319,6 +322,7 @@ function placeTable(k){
 }
 function detail(ks){
   const cong=(t,l,c)=>line(t,tong(l,k=>rec(k,day).tm),tong(l,k=>rec(k,day).ck),c),moi=f=>ks.map(k=>line(f(k),rec(k,day).tm,rec(k,day).ck)).join('');
+  if(scope==='all'&&!ks.length)return '';
   if(scope==='all')return table('Từng nơi','',moi(k=>PL[k].n)+cong('Cộng Vinh',ks.filter(k=>PL[k].g==='v'),'sub')+cong('Cộng Đà Nẵng',ks.filter(k=>PL[k].g==='d'),'sub')+cong('Tổng cả hai',ks,'tot'));
   let h=keys().map(placeTable).join('');
   if(ks.length>1)h+=table('Cyber và Billiards cộng lại','',moi(k=>PL[k].n.split(' ')[0])+cong('Tổng cả hai',ks,'tot'));
@@ -326,11 +330,11 @@ function detail(ks){
 }
 function draw(){
   const ks=co(day),s=f=>tong(ks,k=>f(rec(k,day))),tot=s(r=>r.t),thieu=keys().filter(k=>!rec(k,day));
-  $('day').textContent=`${WD[wd(day)]}, ${nm(day)}`+(Y===+homNay().slice(0,4)?'':'/'+Y);
+  $('day').textContent=['Hôm nay','Hôm qua'][cach(day)]||`${WD[wd(day)]}, ${nm(day)}`+(Y===+homNay().slice(0,4)?'':'/'+Y);
   $('prev').disabled=day===1&&MS[0]===YM;$('next').disabled=day===N&&MS[MS.length-1]===YM;
   $('name').textContent=label();$('total').textContent=ks.length?vnd(tot):'Chưa có số';
   const vs=(j,t)=>giong(day,j)?`<span>${pct(tot,sumAt(j))} ${t}</span>`:'';
-  $('delta').innerHTML=(dangGhi(day)?'<span>Hôm nay còn đang ghi, chưa đủ ca</span>':vs(day-1,'so với hôm trước')+vs(day-7,'so với cùng thứ tuần trước'))+(ks.length&&thieu.length?`<span>Chưa có số: ${thieu.map(k=>PL[k].n).join(', ')}</span>`:'');
+  $('delta').innerHTML=(dangGhi(day)?(ks.length?'<span>Còn đang ghi, chưa đủ ca</span>':''):vs(day-1,'so với hôm trước')+vs(day-7,'so với cùng thứ tuần trước'))+(ks.length&&thieu.length?`<span>Chưa có số: ${thieu.map(k=>PL[k].n).join(', ')}</span>`:'');
   for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.s===scope);
   $('sumall').hidden=scope!=='all';$('detail').innerHTML=detail(ks);
   $('money').innerHTML=[['Đã chi',s(r=>r.chi+r.cc)],['Tiền mặt còn lại',s(r=>r.tm-r.chi)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${vnd(b)}</dd></div>`).join('');
@@ -345,7 +349,7 @@ function draw(){
   $('bars').style.gridTemplateColumns=`repeat(${DM},1fr)`;
   $('bars').innerHTML=dai(1,DM).map(i=>i<=N&&T[i-1][0]+T[i-1][1]?`<button data-d="${i}" aria-pressed="${i===day}" aria-label="Ngày ${i}: ${vnd(T[i-1][0]+T[i-1][1])}">${T[i-1].map((v,g)=>v?`<i style="height:${v/bm*100}%;background:${g?COL.d:COL.v}"></i>`:'').join('')}</button>`:'<s></s>').join('');
   if(f)$('bars').querySelector(`[data-d="${f}"]`)?.focus();
-  $('ax').innerHTML=`<span style="left:${Math.min(86,Math.max(14,(day-.5)/DM*100))}%;color:var(--ink)">${nm(day)}: ${tr(tot)} triệu</span>`;
+  $('ax').innerHTML=`<span style="left:${Math.min(86,Math.max(14,(day-.5)/DM*100))}%;color:var(--ink)">${nm(day)}: ${ks.length?tr(tot)+' triệu':'chưa có số'}</span>`;
   for(const b of labels){const k=b.dataset.k,v=rec(k,day),a=rec(k,day-1);b.setAttribute('aria-pressed',scope===k);b.innerHTML=`<span>${PL[k].n.replace(" "," </span><span>")}</span><small>${v?(flat?tr(v.t)+' triệu ':'')+(a&&!dangGhi(day)?pct(v.t,a.t):''):'Chưa có số'}</small>`;b.style.opacity=inScope(k)?1:.35}
   sync();
 }
@@ -680,7 +684,7 @@ $('hien').onclick=()=>{const s=$('mk').type==='password';$('mk').type=s?'text':'
 $('lai').onclick=()=>chay();
 $('thoat').onclick=$('thoat2').onclick=()=>{ghiNho(null);location.hash='';location.reload()};
 $('where').onchange=e=>set(e.target.value,day);
-$('thang').onchange=e=>{doiThang(e.target.value);if(dangGhi(day)&&day>1)day--;if(!keys().length)scope=ROOT;set(scope,day)};
+$('thang').onchange=e=>{doiThang(e.target.value);if(!keys().length)scope=ROOT;set(scope,day)};
 $('da').onchange=e=>{A=+e.target.value;drawCompare()};$('dbb').onchange=e=>{B=+e.target.value;drawCompare()};
 $('ta').onchange=e=>{TA=e.target.value;drawMonths()};$('tb2').onchange=e=>{TB=e.target.value;drawMonths()};$('them').onclick=()=>{het12=!het12;drawMonths()};
 $('sort').onclick=e=>{if(e.target.dataset.o){order=e.target.dataset.o;drawCompare()}};

@@ -123,19 +123,25 @@ footer{border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:va
 .hien{justify-self:start;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:0}#cho .hien{justify-self:center}
 @media(min-width:860px){#nen::after{inset:0 0 0 55%;background:linear-gradient(90deg,transparent,rgba(5,6,8,.8) 60%)}#cua{align-items:center;justify-items:end;padding:0 max(6vw,40px)}}
 @media(prefers-reduced-motion:reduce){#vao::after,.rung,#app,#cai{animation:none}#ten,#dn,.o label{transition:none}}
-#cai,#bc{width:min(420px,100%);max-width:none;margin:auto auto 0;padding:1px;border:0;border-radius:22px 22px 0 0;color:var(--ink);background:linear-gradient(100deg,var(--v),#39424f 38%,#39424f 62%,var(--d));animation:len .35s cubic-bezier(.2,.9,.3,1)}
-#cai::backdrop,#bc::backdrop{background:rgba(3,4,6,.72)}@keyframes len{from{transform:translateY(60px)}}
+#cai,#bc,#lich{width:min(420px,100%);max-width:none;margin:auto auto 0;padding:1px;border:0;border-radius:22px 22px 0 0;color:var(--ink);background:linear-gradient(100deg,var(--v),#39424f 38%,#39424f 62%,var(--d));animation:len .35s cubic-bezier(.2,.9,.3,1)}
+#cai::backdrop,#bc::backdrop,#lich::backdrop{background:rgba(3,4,6,.72)}@keyframes len{from{transform:translateY(60px)}}
 .ruot{background:#0e1217;border-radius:21px 21px 0 0;padding:22px 20px max(14px,env(safe-area-inset-bottom));display:grid;gap:16px}
 .dau{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}.dau img{border-radius:13px;display:block}
 #caib{list-style:none;counter-reset:b;margin:0;padding:0;display:grid;gap:12px}#caib li{counter-increment:b;display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15px}
 #caib li::before{content:counter(b);width:28px;height:28px;border-radius:9px;background:#232b37;display:grid;place-items:center;font-weight:600;font-size:14px}#caib svg{vertical-align:-4px;color:var(--d)}
 .hang{display:flex;justify-content:space-between}
-@media(min-width:600px){#cai,#bc{margin:auto;border-radius:22px}.ruot{border-radius:21px}}
+@media(min-width:600px){#cai,#bc,#lich{margin:auto;border-radius:22px}.ruot{border-radius:21px}}
 #thang{width:auto;min-height:44px}.rw u.xep{display:flex;gap:2px}.rw u.xep i{border-radius:3px}#lab button{min-height:0;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#5a6675}
 .nong{table-layout:fixed;border-collapse:separate;border-spacing:2px;margin-top:10px}.nong td,.nong thead th{padding:9px 0;text-align:center}.nong tbody td:last-child{font-weight:400}.nong tbody td{border-radius:5px}.nong tr>:first-child{width:44px}
 #cuoi{padding:20px 0 0}#cuoi small{font-size:14px;color:var(--soft)}.tieu{font-weight:600;margin-top:22px}
 .hai2{display:flex;justify-content:space-between;align-items:center;gap:12px}#upd{margin-top:0}
 #gui{width:100%;margin-top:22px}#bck{max-height:min(62vh,760px);overflow:auto;border-radius:12px;overscroll-behavior:contain}#bca{display:block;width:100%;height:auto}#bcp:empty{display:none}#bc .hang button{min-height:44px}
+.step #mlich{width:auto;min-width:112px;font-size:inherit;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:7px}#mlich b{min-width:0}#mlich svg{color:var(--soft);flex:none}
+.hn{display:flex;justify-content:space-between;align-items:center;min-height:44px}.hn #name{margin:0}#ve{font-size:14px;font-weight:500;background:#1b222c;border-radius:12px;padding:0 14px}
+.ltop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}.ltop button{font-size:26px}.ltop button:disabled{opacity:.25}.ltop h2{margin:0}
+#lo{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;min-height:352px;align-content:start}#lo span{font-size:13px;color:var(--soft);padding-bottom:4px}
+#lo button,#lo i{height:52px;min-height:0;padding:0;border-radius:9px;font-style:normal;font-size:12px;line-height:1.3;color:#d5dbe3;display:flex;flex-direction:column;align-items:center;justify-content:center}#lo i{color:#6f7a89}
+#lo b{font-size:14px;font-weight:600;color:var(--ink)}#lo .nay{box-shadow:inset 0 0 0 1px #aab4c2}#lo [aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}#lich .hang button{min-height:44px}
 #stage{margin-bottom:14px}
 .m2#stage{height:350px}.m2.hai#stage{height:215px}
 @media(min-width:860px){.m2#stage{height:520px}.m2.hai#stage{height:400px}}
@@ -154,11 +160,11 @@ nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))}</style>
 <div id="cho" role="status" hidden><p id="chot"></p><button class="vao" id="lai" hidden>Thử lại</button><button class="hien" id="thoat2" hidden>Đăng xuất</button></div>
 <div id="app" hidden>
 <main>
-  <div class="top"><h1>PIXELCUE</h1><div class="step" id="step"><button id="prev" aria-label="Ngày trước">‹</button><b id="day"></b><button id="next" aria-label="Ngày sau">›</button></div></div>
+  <div class="top"><h1>PIXELCUE</h1><div class="step" id="step"><button id="prev" aria-label="Ngày trước">‹</button><button id="mlich" aria-haspopup="dialog" title="Mở lịch tháng"><b id="day"></b><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3v4M16 3v4"/></svg></button><button id="next" aria-label="Ngày sau">›</button></div></div>
   <div class="hai2"><p class="sm" id="upd"></p><select id="thang" aria-label="Chọn tháng"></select></div>
   <div class="cols" id="v-tong-quan">
     <div>
-      <p id="name"></p><div id="total"></div><div class="dl" id="delta"></div>
+      <div class="hn"><p id="name"></p><button id="ve" hidden>Về hôm nay</button></div><div id="total"></div><div class="dl" id="delta"></div>
       <div id="stage"></div>
     </div>
     <div>
@@ -203,6 +209,12 @@ nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))}</style>
   <ol id="caib"></ol>
   <button class="vao" id="caiok"></button>
   <div class="hang"><button class="hien" id="caisau">Để sau</button><button class="hien" id="caixong">Tôi đã cài rồi</button></div>
+</div></dialog>
+<dialog id="lich" aria-labelledby="lt"><div class="ruot">
+  <div class="ltop"><button id="lp" aria-label="Tháng trước">‹</button><div><h2 id="lt" aria-live="polite"></h2><p class="sm" id="ls"></p></div><button id="ln" aria-label="Tháng sau">›</button></div>
+  <div id="lo"></div>
+  <p class="sm">Triệu đồng. Ô càng sáng, thu càng cao.</p>
+  <div class="hang"><button class="hien" id="ld">Đóng</button><button class="hien" id="lh">Về hôm nay</button></div>
 </div></dialog>
 <dialog id="bc" aria-label="Báo cáo tháng"><div class="ruot">
   <div id="bck" tabindex="0"><img id="bca" alt=""></div>
@@ -339,7 +351,7 @@ function draw(){
   const ks=co(day),s=f=>tong(ks,k=>f(rec(k,day))),tot=s(r=>r.t),thieu=keys().filter(k=>!rec(k,day));
   $('day').textContent=['Hôm nay','Hôm qua'][cach(day)]||`${WD[wd(day)]}, ${nm(day)}`+(Y===+homNay().slice(0,4)?'':'/'+Y);
   $('prev').disabled=day===1&&MS[0]===YM;$('next').disabled=day===N&&MS[MS.length-1]===YM;
-  $('name').textContent=label();$('total').textContent=ks.length?vnd(tot):'Chưa có số';
+  lich();$('name').textContent=label();$('total').textContent=ks.length?vnd(tot):'Chưa có số';
   const vs=(j,t)=>giong(day,j)?`<span>${pct(tot,sumAt(j))} ${t}</span>`:'';
   $('delta').innerHTML=(dangGhi(day)?(ks.length?'<span>Còn đang ghi, chưa đủ ca</span>':''):vs(day-1,'so với hôm trước')+vs(day-7,'so với cùng thứ tuần trước'))+(ks.length&&thieu.length?`<span>Chưa có số: ${thieu.map(k=>PL[k].n).join(', ')}</span>`:'');
   for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.s===scope);
@@ -483,6 +495,35 @@ const open=v=>{go(v);scrollTo(0,0);location.hash=v};
 const set=(s,d)=>{if(s!==scope){scope=s;tinhThang();dsThang();if(!MS.includes(YM)){moNgay();d=day}}day=Math.min(N,Math.max(1,d));draw();drawMore()};
 const pick=k=>set(scope===k?ROOT:k,day);
 const buoc=n=>{const j=MS.indexOf(YM);if(day+n<1){if(j<1)return;doiThang(MS[j-1])}else if(day+n>N){if(j>=MS.length-1)return;doiThang(MS[j+1],1)}else return set(scope,day+n);if(!keys().length)scope=ROOT;set(scope,day)};
+
+/* ---------- lịch tháng ----------
+   Bấm vào ngày ở góc trên để mở. Ô càng sáng thì ngày đó thu càng cao. */
+const lich=(()=>{
+  const d=$('lich');let ym='';
+  const coNay=()=>MS[MS.length-1]===homNay().slice(0,7);
+  const veNay=()=>{const m=MS[MS.length-1];if(YM!==m)doiThang(m);set(scope,N)};
+  function ve(){
+    const [y,m]=ym.split('-').map(Number),so=new Date(Date.UTC(y,m,0)).getUTCDate(),dau=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,o={},nay=homNay();
+    for(const k of K.filter(inScope))for(const [i,r] of Object.entries(D[k][ym]||{}))o[i]=(o[i]||0)+r.t;
+    const l=Object.keys(o).filter(i=>xongNgay(ym,i)).map(i=>o[i]),mx=Math.max(...l),mn=Math.min(...l),g=PL[scope]?.g||scope,rgb=g==='v'?'255,93,80':g==='d'?'69,165,255':'170,182,198';
+    const sang=v=>.08+.5*(mx>mn?Math.min(1,Math.max(0,(v-mn)/(mx-mn))):.5);
+    $('lt').textContent=`Tháng ${m}/${y}`;$('ls').textContent=`${label()}, ${tr(tong(Object.values(o),v=>v))} triệu`;
+    const j=MS.indexOf(ym);$('lp').disabled=j<1;$('ln').disabled=j>=MS.length-1;
+    $('lo').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<span>${t}</span>`).join('')+dai(1,so).map(i=>{
+      const s=`${ym}-${String(i).padStart(2,'0')}`,v=o[i],c=i===1?` style="grid-column:${dau+1}"`:'',lop=s===nay?' class="nay"':'';
+      if(!v&&s!==nay)return `<i${c}>${i}</i>`;
+      return `<button data-n="${i}"${lop} aria-pressed="${ym===YM&&i===day}" aria-label="${s===nay?'Hôm nay, ':''}ngày ${i} tháng ${m}: ${v?tr(v)+' triệu':'chưa có số'}" style="${i===1?`grid-column:${dau+1};`:''}background:rgba(${rgb},${v?sang(v).toFixed(2):0})">${i}<b>${v?tr(v):'–'}</b></button>`}).join('');
+    $('lh').hidden=!coNay();
+  }
+  $('mlich').onclick=()=>{ym=YM;ve();d.showModal();$('lo').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+  const lat=n=>{ym=MS[MS.indexOf(ym)+n]||ym;ve()};
+  $('lp').onclick=()=>lat(-1);$('ln').onclick=()=>lat(1);
+  $('lo').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;if(ym!==YM)doiThang(ym);d.close();set(scope,+b.dataset.n)};
+  $('lh').onclick=()=>{d.close();veNay()};$('ld').onclick=()=>d.close();$('ve').onclick=()=>{veNay();$('mlich').focus({preventScroll:true})};
+  d.onclick=e=>{if(e.target===d)d.close()};
+  return ()=>{$('ve').hidden=!coNay()||(YM===MS[MS.length-1]&&day===N)};
+})();
+
 
 /* ---------- ảnh báo cáo tháng ----------
    Vẽ theo tháng và nơi đang xem. Tháng đang chạy thì chỉ tính tới hôm qua, vì hôm nay chưa đủ ca. */

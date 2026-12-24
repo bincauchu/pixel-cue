@@ -274,7 +274,8 @@ function nap(h,d){
   D[k][ym]=o;
 }
 function napTT(h,d){const m=d.name.split('/').pop(),k=Object.keys(PL).find(k=>PL[k].h===h&&PL[k].m===m);if(k)TT[k]={luc:new Date(d.fields?.capNhat?.timestampValue),cb:(d.fields?.canhBao?.arrayValue?.values||[]).map(v=>v.stringValue||'')}}
-const homNay=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
+/* ngày kinh doanh chạy từ 7h sáng tới 7h sáng hôm sau. Giờ Việt Nam là UTC+7 nên lùi 7 tiếng nữa là đúng ngày UTC */
+const gioVN=()=>new Date(Date.now()+7*36e5).toISOString(),homNay=()=>new Date().toISOString().slice(0,10);
 const lui=(ym,n)=>{const [y,m]=ym.split('-').map(Number);return new Date(Date.UTC(y,m-1-n,1)).toISOString().slice(0,7)};
 async function taiHet(cuaHang){
   await Promise.all(cuaHang.flatMap(h=>[docHet(`cuaHang/${h}/thang`).then(l=>l.forEach(d=>nap(h,d))),docHet(`cuaHang/${h}/trangThai`).then(l=>l.forEach(d=>napTT(h,d)))]));ver++;
@@ -374,7 +375,7 @@ function draw(){
 }
 function trangThai(){
   const l=K.map(k=>TT[k]?.luc).filter(d=>d&&!isNaN(d)),cu=l.length?new Date(Math.min(...l)):null,cb=K.flatMap(k=>(TT[k]?.cb||[]).map(t=>`${PL[k].n}: ${t}`));
-  if(cu){const v=new Date(+cu+7*36e5).toISOString(),nay=v.slice(0,10)===homNay(),tre=Date.now()-cu>45*6e4;
+  if(cu){const v=new Date(+cu+7*36e5).toISOString(),nay=v.slice(0,10)===gioVN().slice(0,10),tre=Date.now()-cu>45*6e4;
     $('upd').innerHTML=`Cập nhật lúc ${v.slice(11,16)}${nay?'':` ngày ${+v.slice(8,10)}/${+v.slice(5,7)}`}`+(tre?'<span class="dn"> · Số có thể đã cũ</span>':'')}
   else $('upd').textContent='';
   $('cb').hidden=!cb.length;$('cbt').textContent=`${cb.length} chỗ trong sheet cần xem lại`;$('cbl').innerHTML=cb.map(t=>`<li>${esc(t)}</li>`).join('');

@@ -123,18 +123,19 @@ footer{border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:va
 .hien{justify-self:start;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:0}#cho .hien{justify-self:center}
 @media(min-width:860px){#nen::after{inset:0 0 0 55%;background:linear-gradient(90deg,transparent,rgba(5,6,8,.8) 60%)}#cua{align-items:center;justify-items:end;padding:0 max(6vw,40px)}}
 @media(prefers-reduced-motion:reduce){#vao::after,.rung,#app,#cai{animation:none}#ten,#dn,.o label{transition:none}}
-#cai{width:min(420px,100%);max-width:none;margin:auto auto 0;padding:1px;border:0;border-radius:22px 22px 0 0;color:var(--ink);background:linear-gradient(100deg,var(--v),#39424f 38%,#39424f 62%,var(--d));animation:len .35s cubic-bezier(.2,.9,.3,1)}
-#cai::backdrop{background:rgba(3,4,6,.72)}@keyframes len{from{transform:translateY(60px)}}
+#cai,#bc{width:min(420px,100%);max-width:none;margin:auto auto 0;padding:1px;border:0;border-radius:22px 22px 0 0;color:var(--ink);background:linear-gradient(100deg,var(--v),#39424f 38%,#39424f 62%,var(--d));animation:len .35s cubic-bezier(.2,.9,.3,1)}
+#cai::backdrop,#bc::backdrop{background:rgba(3,4,6,.72)}@keyframes len{from{transform:translateY(60px)}}
 .ruot{background:#0e1217;border-radius:21px 21px 0 0;padding:22px 20px max(14px,env(safe-area-inset-bottom));display:grid;gap:16px}
 .dau{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}.dau img{border-radius:13px;display:block}
 #caib{list-style:none;counter-reset:b;margin:0;padding:0;display:grid;gap:12px}#caib li{counter-increment:b;display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15px}
 #caib li::before{content:counter(b);width:28px;height:28px;border-radius:9px;background:#232b37;display:grid;place-items:center;font-weight:600;font-size:14px}#caib svg{vertical-align:-4px;color:var(--d)}
 .hang{display:flex;justify-content:space-between}
-@media(min-width:600px){#cai{margin:auto;border-radius:22px}.ruot{border-radius:21px}}
+@media(min-width:600px){#cai,#bc{margin:auto;border-radius:22px}.ruot{border-radius:21px}}
 #thang{width:auto;min-height:44px}.rw u.xep{display:flex;gap:2px}.rw u.xep i{border-radius:3px}#lab button{min-height:0;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#5a6675}
 .nong{table-layout:fixed;border-collapse:separate;border-spacing:2px;margin-top:10px}.nong td,.nong thead th{padding:9px 0;text-align:center}.nong tbody td:last-child{font-weight:400}.nong tbody td{border-radius:5px}.nong tr>:first-child{width:44px}
 #cuoi{padding:20px 0 0}#cuoi small{font-size:14px;color:var(--soft)}.tieu{font-weight:600;margin-top:22px}
 .hai2{display:flex;justify-content:space-between;align-items:center;gap:12px}#upd{margin-top:0}
+#gui{width:100%;margin-top:22px}#bck{max-height:min(62vh,760px);overflow:auto;border-radius:12px;overscroll-behavior:contain}#bca{display:block;width:100%;height:auto}#bcp:empty{display:none}#bc .hang button{min-height:44px}
 #stage{margin-bottom:14px}
 .m2#stage{height:350px}.m2.hai#stage{height:215px}
 @media(min-width:860px){.m2#stage{height:520px}.m2.hai#stage{height:400px}}
@@ -181,7 +182,7 @@ nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))}</style>
       <section><div class="mt"><h2>Bảng các ngày</h2></div><div class="seg s2" id="sort"><button data-o="day">Theo ngày</button><button data-o="top">Cao đến thấp</button></div><div id="all"></div></section>
     </div>
     <div id="v-phan-tich">
-      <section><dl id="kpi"></dl></section>
+      <section><dl id="kpi"></dl><button class="vao" id="gui">Gửi báo cáo tháng</button></section>
       <section id="noi"><h2 id="n1"></h2><div id="nb"></div></section>
       <section><h2 id="t1"></h2><p class="sm">Trung bình mỗi ngày.</p><div id="tuan"></div></section>
       <section><h2 id="w1"></h2><p class="sm" id="w1s"></p><div id="week"></div><dl id="cuoi"></dl></section>
@@ -202,6 +203,12 @@ nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))}</style>
   <ol id="caib"></ol>
   <button class="vao" id="caiok"></button>
   <div class="hang"><button class="hien" id="caisau">Để sau</button><button class="hien" id="caixong">Tôi đã cài rồi</button></div>
+</div></dialog>
+<dialog id="bc" aria-label="Báo cáo tháng"><div class="ruot">
+  <div id="bck" tabindex="0"><img id="bca" alt=""></div>
+  <p class="sm" id="bcp" role="status"></p>
+  <button class="vao" id="bcg"></button>
+  <div class="hang"><button class="hien" id="bcd">Đóng</button><button class="hien" id="bcl">Lưu ảnh</button></div>
 </div></dialog>
 <script src="three.js"></script>
 <script>
@@ -476,6 +483,79 @@ const open=v=>{go(v);scrollTo(0,0);location.hash=v};
 const set=(s,d)=>{if(s!==scope){scope=s;tinhThang();dsThang();if(!MS.includes(YM)){moNgay();d=day}}day=Math.min(N,Math.max(1,d));draw();drawMore()};
 const pick=k=>set(scope===k?ROOT:k,day);
 const buoc=n=>{const j=MS.indexOf(YM);if(day+n<1){if(j<1)return;doiThang(MS[j-1])}else if(day+n>N){if(j>=MS.length-1)return;doiThang(MS[j+1],1)}else return set(scope,day+n);if(!keys().length)scope=ROOT;set(scope,day)};
+
+/* ---------- ảnh báo cáo tháng ----------
+   Vẽ theo tháng và nơi đang xem. Tháng đang chạy thì chỉ tính tới hôm qua, vì hôm nay chưa đủ ca. */
+const baoCao=(()=>{
+  const W=1080,L=64,R=W-L,FT='"Be Vietnam Pro",system-ui,sans-serif',MUC='#f3f5f8',MO='#aab4c2',NEN='#050608',RANH='#1f252e',LEN='#4ade80',XUONG='#ff8a80';
+  const d=$('bc');let tep=null,url='';
+  function so(){
+    const ks=keys(),chay=YM===homNay().slice(0,7),n=chay?+homNay().slice(8)-1:DM,p=lui(YM,1),x=gop(ks,YM,n),F=ngayDu().filter(i=>i<=n);
+    const ss=l=>{const c=l.filter(k=>coThang(k,p)&&gop([k],p,n).tb&&gop([k],YM,n).tb);return {c,p:c.length?gop(c,YM,n).tb/gop(c,p,n).tb-1:null}};
+    const S=F.map(sumAt),cao=F[S.indexOf(Math.max(...S))],thap=F[S.indexOf(Math.min(...S))];
+    return {ks,chay,n,x,F,cao,thap,ss:ss(ks),noi:ks.map(k=>({k,x:gop([k],YM,n),p:ss([k]).p})).sort((a,b)=>b.x.t-a.x.t),
+      cot:dai(1,DM).map(i=>i>n?[0,0]:['v','d'].map(g=>tong(co(i).filter(k=>PL[k].g===g),k=>rec(k,i).t))),thieu:n-F.length};
+  }
+  /* vẽ xong trả về chiều cao, nên lần đầu gọi để đo, lần sau để vẽ thật */
+  function ve(g,s){
+    const mau=scope==='all'?'#aab6c6':tone(),kyTruoc=(s.chay?'cùng kỳ ':'')+'tháng '+MP;
+    const chu=(t,x,y,c,w=400,m=MUC,a='left')=>{g.font=`${w} ${c}px ${FT}`;g.fillStyle=m;g.textAlign=a;g.fillText(t,x,y);return g.measureText(t).width};
+    const khoi=(x,y,w,h,m)=>{g.fillStyle=m;g.fillRect(x,y,w,h)};
+    const tang=(p,x,y,c)=>chu(`${p>=0?'▲':'▼'} ${n1.format(Math.abs(p)*100)}%`,x,y,c,600,p>=0?LEN:XUONG);
+    let y=0;
+    const tieu=t=>{y+=56;khoi(L,y,R-L,2,RANH);y+=70;chu(t,L,y,38,600);y+=14};
+    const dong=(t,v,phan,m)=>{y+=54;chu(t,L,y,32);chu(v,R,y,32,600,MUC,'right');y+=20;khoi(L,y,R-L,14,'#161b22');khoi(L,y,Math.max(4,(R-L)*phan),14,m);y+=14};
+    khoi(0,0,g.canvas.width,g.canvas.height,NEN);khoi(0,0,W/2,10,COL.v);khoi(W/2,0,W/2,10,COL.d);
+    if(ROOT!=='all'||scope!=='all')khoi(0,0,W,10,COL[PL[scope]?.g||scope]);
+    y=92;chu('PIXELCUE',L,y,30,700,MO);
+    y+=78;chu(`Báo cáo tháng ${M}/${Y}`,L,y,62,700);
+    y+=54;chu(`${label()}, từ 1 đến ${nm(s.n)}`,L,y,32,400,MO);
+    y+=132;chu(vnd(s.x.t),L,y,104,700);
+    y+=62;let w=chu(`Trung bình ${tr(s.x.tb)} triệu một ngày`,L,y,34);
+    if(s.ss.p!==null){
+      const du=s.ss.c.length===s.ks.length;y+=50;w=0;if(!du)w=chu(`Riêng ${s.ss.c.map(k=>PL[k].n).join(', ')}: `,L,y,30,400,MO)+8;
+      w+=tang(s.ss.p,L+w,y,30)+12;chu(`trung bình ngày so với ${kyTruoc}`,L+w,y,30,400,MO)}
+    if(s.thieu>0){y+=48;chu(`Có ${s.thieu} ngày chưa đủ số của mọi nơi.`,L,y,28,400,XUONG)}
+    /* từng ngày */
+    tieu('Từng ngày');
+    if(scope==='all'){let x=R;for(const [t,c] of [['Đà Nẵng',COL.d],['Vinh',COL.v]]){g.font=`400 28px ${FT}`;x-=g.measureText(t).width;chu(t,x,y-14,28,400,MO);x-=30;khoi(x,y-34,20,20,c);x-=30}}
+    y+=56;const C=280,b=(R-L)/DM,mx=Math.max(...s.cot.map(c=>c[0]+c[1]),1),day=y+C;
+    s.cot.forEach(([v,e],i)=>{const x=L+i*b,h1=e/mx*C,h0=v/mx*C,k=h1&&h0?2:0;if(h1)khoi(x+2,day-h1,b-4,h1,COL.d);if(h0)khoi(x+2,day-h1-h0,b-4,Math.max(1,h0-k),COL.v);if(!h0&&!h1)khoi(x+2,day-2,b-4,2,RANH)});
+    if(s.cao){const c=s.cot[s.cao-1],x=L+(s.cao-.5)*b;chu(tr(c[0]+c[1])+' triệu',Math.min(R-70,Math.max(L+70,x)),day-(c[0]+c[1])/mx*C-14,26,600,MUC,'center')}
+    y=day+38;for(const i of [1,10,20,DM])chu(String(i),L+(i-.5)*b,y,26,400,MO,'center');
+    if(s.cao){y+=62;const h=(t,i,x)=>{chu(t,x,y,28,400,MO);chu(tr(sumAt(i))+' triệu',x,y+50,42,600);chu(`${WD[wd(i)]}, ${nm(i)}`,x,y+92,28,400,MO)};h('Ngày cao nhất',s.cao,L);h('Ngày thấp nhất',s.thap,W/2+10);y+=92}
+    /* từng nơi */
+    if(s.noi.length>1){tieu('Từng nơi');for(const o of s.noi){dong(PL[o.k].n,vnd(o.x.t),o.x.t/s.noi[0].x.t,COL[PL[o.k].g]);y+=40;const q=chu(`${tr(o.x.tb)} triệu một ngày`,L,y,26,400,MO);if(o.p!==null)tang(o.p,L+q+14,y,26);y+=6}}
+    /* từng ca */
+    const tc=tong(s.x.ca,v=>v),mc=Math.max(...s.x.ca,1);
+    if(tc){tieu('Từng ca');s.x.ca.forEach((v,j)=>{if(v)dong('Ca '+CA[j],`${vnd(v)}, ${n1.format(v/tc*100)}%`,v/mc,mau)})}
+    /* tiền */
+    tieu('Tiền');for(const [t,v] of [['Chuyển khoản',s.x.ck],['Tiền mặt',s.x.tm],['Đã chi',s.x.chi]]){y+=56;chu(t,L,y,32);chu(vnd(v)+(s.x.t?`, ${n1.format(v/s.x.t*100)}%`:''),R,y,32,600,MUC,'right')}
+    const l=new Date(Date.now()+7*36e5).toISOString();
+    y+=84;chu(`Lập lúc ${l.slice(11,16)} ngày ${+l.slice(8,10)}/${+l.slice(5,7)}/${l.slice(0,4)}`,L,y,26,400,MO);
+    return y+56;
+  }
+  const chiaSe=()=>{try{return !!tep&&!!navigator.canShare?.({files:[tep]})}catch{return false}};
+  const luu=()=>{const a=document.createElement('a');a.href=url;a.download=tep.name;document.body.append(a);a.click();a.remove()};
+  async function mo(){
+    const nut=$('gui');nut.disabled=true;
+    try{
+      await Promise.all([400,600,700].map(w=>document.fonts.load(`${w} 40px "Be Vietnam Pro"`,'Báo cáo tháng Đà Nẵng ệ 123')).map(p=>p.catch(()=>{})));
+      const s=so(),c=document.createElement('canvas');c.width=W;c.height=10;const h=Math.ceil(ve(c.getContext('2d'),s));c.height=h;ve(c.getContext('2d'),s);
+      const b=await new Promise((ok,loi)=>c.toBlob(b=>b?ok(b):loi(Error('Không tạo được ảnh')),'image/png'));
+      const ten=label().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/\s+/g,'-');
+      tep=new File([b],`pixelcue-${ten}-thang-${M}-${Y}.png`,{type:'image/png'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);
+      $('bca').src=url;$('bca').alt=`Báo cáo tháng ${M}/${Y}, ${label()}, tổng thu ${vnd(s.x.t)}`;
+      const q=chiaSe();$('bcg').textContent=q?'Gửi ảnh':'Lưu ảnh';$('bcl').hidden=!q;$('bcp').textContent=q?'':'Nếu không lưu được, nhấn giữ vào ảnh để lưu.';
+      d.showModal();$('bck').scrollTop=0;
+    }catch(e){alert('Không tạo được ảnh báo cáo. Thử lại sau.');console.warn(e)}
+    finally{nut.disabled=false}
+  }
+  $('gui').onclick=mo;
+  $('bcg').onclick=async()=>{if(!chiaSe())return luu();try{await navigator.share({files:[tep]})}catch(e){if(e.name!=='AbortError')$('bcp').textContent='Không mở được bảng chia sẻ. Bấm Lưu ảnh rồi gửi từ thư viện.'}};
+  $('bcl').onclick=luu;$('bcd').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+})();
+
 
 /* ---------- khối 3D ---------- */
 const stage=$('stage');let labels=[],flat=false,sync=()=>{};

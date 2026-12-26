@@ -166,7 +166,7 @@ nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))}</style>
   <div class="hai2"><p class="sm" id="upd"></p><select id="thang" aria-label="Chọn tháng"></select></div>
   <div class="cols" id="v-tong-quan">
     <div>
-      <div class="hn"><p id="name"></p><button id="ve" hidden>Về hôm nay</button></div><div id="total"></div><div class="dl" id="delta"></div><button id="guin">Gửi báo cáo ngày</button>
+      <div class="hn"><p id="name"></p><button id="ve" hidden>Về hôm nay</button></div><div id="total"></div><div class="dl" id="delta"></div><button id="guin">Xem nhanh báo cáo ngày</button>
       <div id="stage"></div>
     </div>
     <div>
@@ -219,7 +219,7 @@ nav{padding-bottom:calc(8px + env(safe-area-inset-bottom))}</style>
   <div class="hang"><button class="hien" id="ld">Đóng</button><button class="hien" id="lh">Về hôm nay</button></div>
 </div></dialog>
 <dialog id="bn" aria-labelledby="bnt"><div class="ruot">
-  <h2 id="bnt">Gửi báo cáo ngày</h2>
+  <h2 id="bnt">Báo cáo ngày</h2>
   <div class="seg" id="bnn"></div>
   <div id="bnr"><div id="bnl"></div></div>
   <div class="hang"><button class="hien" id="bnd">Đóng</button></div>
@@ -667,7 +667,7 @@ const hienAnh=(()=>{
     const dx=dt(day).toISOString().slice(0,10),q=truoc(1),h=truoc(0),l=[...new Set([dx,q,h])].sort().reverse(),da=docGui()[ng]||[];
     $('bnn').innerHTML=l.reverse().map(s=>`<button data-s="${s}" aria-pressed="${s===ng}">${s===h?'Hôm nay':s===q?'Hôm qua':thu(s)} ${ngan(s)}</button>`).join('');$('bnn').style.gridTemplateColumns=`repeat(${l.length},1fr)`;
     const dong=x=>{const c=x.l.filter(k=>o(k,ng)),v=tong(c,k=>o(k,ng).t);return `<button data-id="${x.id}"${c.length?'':' disabled'}><span>${x.t}<small>${!c.length?'Chưa có số':vnd(v)+(c.length<x.l.length?', còn thiếu nơi':'')}</small></span><em${da.includes(x.id)?' class="up">Đã chia sẻ':'>Xem và gửi'}</em></button>`};
-    const a=ds();$('bnl').innerHTML=`<h3>Nhóm thu ngân</h3>${a.filter(x=>!x.chung).map(dong).join('')}<h3>${ROOT==='all'?'Gửi cho anh':'Báo cáo chung'}</h3>${a.filter(x=>x.chung).map(dong).join('')}`;
+    const a=ds();$('bnl').innerHTML=`<h3>Nhóm thu ngân</h3>${a.filter(x=>!x.chung).map(dong).join('')}<h3>Tổng quan</h3>${a.filter(x=>x.chung).map(dong).join('')}`;
   }
   /* hôm nay chưa đủ ca nên mặc định gửi hôm qua */
   $('guin').onclick=()=>{const c=cach(day);ng=c<=0&&K.some(k=>o(k,truoc(1)))?truoc(1):dt(day).toISOString().slice(0,10);bang();d.showModal();$('bnr').scrollTop=0};
